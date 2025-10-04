@@ -1,13 +1,56 @@
+// @ts-nocheck
+'use client';
+import { useState, useEffect } from "react";
 import { Banner } from "@/components/banner";
 import { generateFakeData } from "@/utils/_mockData";
 
+import { Todo } from "@/components/todo";
+
+
+// function oldSchoolFunction() {
+
+// }
+
+// const newSchoolFunction = () => {
+
+// };
+
+
 export default function Home() {
 
-  generateFakeData();
-  
+  const [todo, updateTodo] = useState("I need to do....")
+  const [todos, updateTodoList] = useState([])
+
+
+
+  useEffect(()=> {
+    async function makeFakeRequest() {
+
+
+      const result = await generateFakeData();
+
+
+
+      updateTodoList(result);
+    }
+
+    makeFakeRequest();
+
+
+  }, [])
+
+
+  console.log("todos in App is ", todos);
+  console.log("\n");
+
+ 
+
   return (
     <div>
-      <Banner />
+      <h1>Hello Raq</h1>
+      {todos.map(dataPoint => {
+        return <Todo key={`${dataPoint.id}`} id={dataPoint.id} todo={dataPoint.todo}  />
+      })}
     </div>
   );
 }
